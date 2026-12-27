@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yomp</title>
+<meta name="description" content="A new hill every day. Cross it with a map, a compass and your own two feet.">
+<meta name="theme-color" content="#fbfcf8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yomp">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-screen="home">
+
+<main id="home">
+  <canvas id="cover" aria-hidden="true"></canvas>
+  <section class="sheet" id="setup">
+    <h1><canvas id="logo" role="img" aria-label="Yomp"></canvas></h1>
+    <p class="when" id="when"></p>
+    <h2 id="title">Drawing the map</h2>
+    <p id="about"></p>
+    <div id="resume" hidden><button class="main" id="carry">Carry on</button><button id="bin">Give up on that walk</button></div>
+    <div id="pick">
+      <details id="opts"><summary><span id="sum"></span><u>Change</u></summary>
+      <fieldset><legend>Distance</legend><div class="chips" id="sizes"></div></fieldset>
+      <fieldset><legend>Weather</legend><div class="chips" id="moods"></div><p class="note" id="moodnote"></p></fieldset>
+      <fieldset><legend>Stops</legend><div class="chips" id="refs"></div><p class="note" id="refnote"></p></fieldset>
+      </details>
+      <button class="main" id="go">Set off</button>
+      <div class="row"><button id="other">Different hill</button><button id="past">Past walks</button><button id="how">How to play</button></div>
+    </div>
+  </section>
+</main>
+
+<main id="walk">
+  <div id="viewwrap"><canvas id="view" tabindex="0" aria-label="The view ahead. Drag to look around."></canvas>
+    <div id="cross" aria-hidden="true"></div>
+    <div id="hud">
+      <div class="top">
+        <button class="card" id="next"><b id="nextname"></b><span id="nextref"></span></button>
+        <button class="card" id="beads" title="Tap to start counting again"><b id="paced">0 m</b><span>paced</span></button>
+        <button class="card" id="clockcard"><b id="clock">0:00</b><span>menu</span></button>
+      </div>
+      <div class="bottom">
+        <button id="compass" aria-label="Compass. Tap to face your bearing."><canvas id="dial"></canvas></button>
+        <div class="mid"><button class="card tool" id="mapbtn">Map</button><button class="card tool" id="sight">Sight</button></div>
+        <button id="step" aria-pressed="false">Walk</button>
+      </div>
+    </div>
+    <div id="toast" role="status"></div>
+  </div>
+  <section id="mapwrap">
+    <canvas id="map" aria-label="Map. Drag to move, pinch or scroll to zoom."></canvas>
+    <div id="readout" hidden></div>
+    <div class="maptools">
+      <button class="card" id="back">Back</button>
+      <button class="card" id="ruler" aria-pressed="false">Measure</button>
+      <button class="card" id="rub">Rub out</button>
+      <button class="card" id="lost">I'm lost</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg"><div id="dlgbody"></div></dialog>
+
+<section id="done">
+  <div class="sheet">
+    <h2 id="verdict"></h2><p id="tale"></p>
+    <canvas id="trace"></canvas>
+    <dl id="stats"></dl>
+    <p class="note" id="tune"></p>
+    <div class="row"><button class="main" id="again">Home</button><button id="save">Save map</button><button id="hush">Stop the fiddle</button></div>
+  </div>
+</section>
+
+<script src="js/pen.js"></script><script src="js/hands.js"></script>
+<script src="js/music.js"></script><script src="js/tunes.js"></script>
+<script src="js/world.js"></script><script src="js/map.js"></script><script src="js/scene.js"></script><script src="js/sound.js"></script><script src="js/app.js"></script>
+</body>
+</html>
