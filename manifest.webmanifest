@@ -2,7 +2,7 @@
   "name": "Yomp",
   "short_name": "Yomp",
   "description": "A new hill every day. Cross it with a map, a compass and your own two feet.",
-  "id": "./",
+  "id": "/yomp/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
